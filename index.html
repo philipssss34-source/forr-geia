@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Gift For Geia 🎁</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ffd6e7,#fff0f5,#f3e5ff);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#444;
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    text-align:center;
+}
+
+.title{
+    font-size:2.2rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    margin-bottom:30px;
+}
+
+.gift-box{
+    width:180px;
+    height:180px;
+    background:#ff6fa5;
+    border-radius:15px;
+    position:relative;
+    cursor:pointer;
+    transition:0.5s;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.gift-box:hover{
+    transform:scale(1.05);
+}
+
+.lid{
+    width:200px;
+    height:40px;
+    background:#ff4f8a;
+    position:absolute;
+    left:-10px;
+    top:-20px;
+    border-radius:10px;
+    transition:1s;
+}
+
+.ribbon-v{
+    position:absolute;
+    width:30px;
+    height:180px;
+    background:white;
+    left:75px;
+}
+
+.ribbon-h{
+    position:absolute;
+    width:180px;
+    height:30px;
+    background:white;
+    top:75px;
+}
+
+.open .lid{
+    transform:rotate(-25deg) translateY(-90px);
+}
+
+button{
+    padding:14px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff5f96;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    margin-top:30px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+}
+
+.card{
+    max-width:800px;
+    margin-top:40px;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.typing{
+    min-height:220px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+.countdown{
+    margin-top:25px;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.gallery img{
+    width:140px;
+    height:140px;
+    border-radius:20px;
+    object-fit:cover;
+}
+
+.footer{
+    margin-top:35px;
+    opacity:.8;
+}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:400px;
+}
+
+@media(max-width:600px){
+.title{
+    font-size:1.8rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <h1 class="title">🎁 Secret Gift For Geia</h1>
+    <p class="subtitle">Ada hadiah rahasia yang menunggumu 💖</p>
+
+    <div id="gift" class="gift-box">
+        <div class="lid"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+    </div>
+
+    <button onclick="openGift()">Buka Hadiahnya 💝</button>
+
+    <div id="content" class="card hidden">
+
+        <h2>Untuk Geia ❤️</h2>
+
+        <p id="typing" class="typing"></p>
+
+        <div class="countdown" id="countdown"></div>
+
+        <div class="gallery">
+            <img src="https://via.placeholder.com/300x300.png?text=Foto+1">
+            <img src="https://via.placeholder.com/300x300.png?text=Foto+2">
+            <img src="https://via.placeholder.com/300x300.png?text=Foto+3">
+        </div>
+
+        <button onclick="hug()">Peluk Virtual 🤗</button>
+        <button onclick="secretMessage()">Pesan Rahasia 💌</button>
+
+        <div class="footer">
+            Dibuat dengan ❤️ khusus untuk Geia
+        </div>
+
+    </div>
+
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>💌 Pesan Rahasia</h3>
+        <br>
+        <p>
+            Jika Geia sedang sedih,
+            ingat bahwa ada seseorang yang selalu
+            mendoakan kebahagiaanmu ❤️
+        </p>
+        <br>
+        <button onclick="closePopup()">Tutup</button>
+    </div>
+</div>
+
+<script>
+
+const message =
+`Hai Geia ❤️
+
+Aku membuat hadiah kecil ini khusus untukmu.
+
+Mungkin ini hanya sebuah website sederhana,
+tetapi setiap bagian di dalamnya dibuat dengan perasaan yang tulus.
+
+Terima kasih sudah menjadi bagian dari hari-hariku.
+Terima kasih atas senyum, perhatian, dan kebahagiaan yang kamu berikan.
+
+Semoga setiap langkahmu selalu dipenuhi kebahagiaan.
+Dan semoga kita bisa terus menciptakan banyak kenangan indah bersama.
+
+❤️ Untuk Geia, orang yang sangat spesial ❤️`;
+
+function openGift(){
+    document.getElementById("gift").classList.add("open");
+    document.getElementById("content").classList.remove("hidden");
+
+    let i = 0;
+    const typing = document.getElementById("typing");
+    typing.innerHTML = "";
+
+    const interval = setInterval(()=>{
+        typing.innerHTML += message.charAt(i);
+        i++;
+        if(i >= message.length){
+            clearInterval(interval);
+        }
+    },35);
+}
+
+function hug(){
+    alert("🤗 Pelukan berhasil dikirim ke Geia ❤️");
+}
+
+function secretMessage(){
+    document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(4+Math.random()*6)+"s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,300);
+
+// GANTI TANGGAL JADIAN DI SINI
+const startDate = new Date("2025-01-01");
+
+function updateCountdown(){
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff/(1000*60*60*24));
+
+    document.getElementById("countdown").innerHTML =
+    `💖 Sudah bersama selama ${days} hari`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>
